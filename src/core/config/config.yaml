@@ -1,0 +1,8 @@
+http: 
+  host: 'localhost'
+  port: 3000
+db:
+  mongodb:
+    url: 'localhost'
+    port: '27017'
+    database: 'crm-dashboard'
