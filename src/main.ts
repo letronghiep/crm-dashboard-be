@@ -6,9 +6,10 @@ import * as cookieParser from 'cookie-parser';
 import fastifyCookie from '@fastify/cookie';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 import compression from '@fastify/compress';
+
 async function bootstrap() {
-  const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter() ,{
-    logger: new MyLogger()
+  const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter(), {
+    logger: new MyLogger(),
   });
   app.useGlobalPipes(new ValidationPipe());
   app.use(cookieParser());
@@ -16,7 +17,7 @@ async function bootstrap() {
     secret: 'my-secret', // for cookies signature
     parseOptions: {}, // options for parsing cookies
   });
-  app.register(compression)
+  app.register(compression);
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();

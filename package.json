@@ -17,7 +17,10 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "migrate:up": "ts-node src/migrate.ts up",
+    "migrate:down": "ts-node src/migrate.ts down",
+    "migrate:create": "ts-node src/migrate.ts create"
   },
   "dependencies": {
     "@fastify/compress": "^8.3.1",
@@ -34,6 +37,7 @@
     "fastify": "^5.8.4",
     "joi": "^18.1.2",
     "js-yaml": "^4.1.1",
+    "mongo-migrate-ts": "^2.0.0",
     "mongoose": "^9.3.3",
     "nest-winston": "^1.10.2",
     "reflect-metadata": "^0.2.2",
