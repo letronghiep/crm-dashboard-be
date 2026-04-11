@@ -1,11 +1,19 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { HydratedDocument } from "mongoose";
+import { CallbackWithoutResultAndOptionalError, HydratedDocument } from "mongoose";
 export type RoleDocument = HydratedDocument<Role>;
-@Schema()
+@Schema({timestamps: true})
 
 export class Role {
-    @Prop({required: true, maxLength: 255, minLength: 0})
-    name: string
+    @Prop({required: true, maxLength: 255})
+    name: string;
+    @Prop({maxLength: 255})
+    code: string;
+    @Prop()
+    description: string;
 }
 
 export const RoleSchema = SchemaFactory.createForClass(Role);
+
+RoleSchema.pre('save', async function (next) {
+    this.code = this.name.toUpperCase().replace(/\s+/g, '_');
+})

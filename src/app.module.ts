@@ -9,12 +9,20 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { UsersModule } from './modules/users/users.module';
 import { RolesModule } from './modules/roles/roles.module';
 import { Connection } from 'mongoose';
+import redisConfig from './core/config/redis.config';
+// import { RedisModule } from './core/redis/redis.module';
+import { JwtAuthGuard } from './core/auth/guard/jwt-auth.guard';
+import { APP_GUARD } from '@nestjs/core';
+import { RedisModule } from '@nestjs-modules/ioredis';
+import { AuthModule } from './core/auth/auth.module';
+import jwtConfig from './core/config/jwt.config';
+import { IsUniqueConstraint } from './common/pipe/is-unique.validator';
 @Module({
   imports: [
     ConfigModule.forRoot({
       envFilePath: '.env',
       isGlobal: true,
-      load: [configuration, databaseConfig],
+      load: [configuration, databaseConfig, redisConfig, jwtConfig],
       validationSchema: Joi.object({
         NODE_ENV: Joi.string()
           .valid('development', 'production', 'test', 'provision')
@@ -41,12 +49,18 @@ import { Connection } from 'mongoose';
       }),
       inject: [ConfigService],
     }),
-
+    AuthModule,
     UsersModule,
     RolesModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService,
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    IsUniqueConstraint
+  ],
 })
 
 export class AppModule {}
